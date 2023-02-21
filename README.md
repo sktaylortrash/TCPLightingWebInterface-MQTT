@@ -1,4 +1,4 @@
-# While this repo is still the codebase for this project. Manual installation is no longer the recommended method of installation. This is largely due to the project reliance on PHP 7 which is no longer the default in modern linux distributions and isn't even available in some.
+## This version of the project is essentially in archival status. Manual installation is no longer the recommended method of installation. This is largely due to the project's reliance on PHP 7 which is no longer the default in modern linux distributions and isn't even available in some.
 ## Instead, it is recommended that you use the Docker version available at [https://github.com/sktaylortrash/TCPLightingWebInterface-MQTT-Docker](https://github.com/sktaylortrash/TCPLightingWebInterface-MQTT-Docker)
 ## If you are using a distribution that does still have PHP 7 available then the manual install will continue to function as always
 
