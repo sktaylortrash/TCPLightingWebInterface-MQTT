@@ -310,7 +310,7 @@
 								$DATA = $array["gwrcmd"]["gdata"]["gip"]["room"];
 							}
 							
-							if( sizeof($DATA) > 0 ){
+							if( !empty($DATA) ){
 								if ( isset( $DATA["rid"] ) ){ $DATA = array( $DATA ); }
 								
 								foreach($DATA as $room){
@@ -387,7 +387,8 @@
 	<?php
 		if( file_exists("schedule.sched") ){
 			$array = file_get_contents("schedule.sched");
-			$tasks = unserialize ($array);
+			$tasks = unserialize($array, ['allowed_classes' => false]);
+			if( !is_array($tasks) ){ $tasks = array(); }
 			ob_start();
 			foreach($tasks as $task){
 				getScheduleView($task);

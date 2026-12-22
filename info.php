@@ -378,7 +378,7 @@ if( isset($_REQUEST['rid']) && $_REQUEST['rid'] != "" ){
 			}
 		
 			echo '<div class="room-controls">';
-				echo 'Room Brightness: <div class="room-slider" data-value="'.($roomBrightness/$roomDevices).'" data-room-id="'. $room["rid"].'"></div>';
+				echo 'Room Brightness: <div class="room-slider" data-value="'.(empty($roomDevices) ? 0 : $roomBrightness/$roomDevices).'" data-room-id="'. $room["rid"].'"></div>';
 				echo 'Room <button data-room-id="'. $room["rid"].'" class="onOffToggleButton buttonOn">On</button> | <button data-room-id="'. $room["rid"].'" class="onOffToggleButton buttonOff">Off</button>';
 			echo '</div>';
 		echo '</div>';

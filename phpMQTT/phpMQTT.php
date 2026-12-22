@@ -151,6 +151,11 @@ class phpMQTT {
 
 	 	$string = $this->read(4);
 
+		if(strlen($string) < 4){
+			error_log("Connection failed! (no reply from broker)");
+			return false;
+		}
+
 		if(ord($string[0])>>4 == 2 && $string[3] == chr(0)){
 			if($this->debug) echo "Connected to Broker\n"; 
 		}else{	
@@ -244,6 +249,9 @@ class phpMQTT {
 	/* publish: publishes $content on a $topic with retention */
 	function publish($topic, $content, $qos = 0, $retain = 1){
 
+		//an empty XML tag from the bridge arrives as an array
+		$content = is_scalar($content) ? (string)$content : '';
+
 		$i = 0;
 		$buffer = "";
 
@@ -276,6 +284,9 @@ class phpMQTT {
 
 	/* publish: publishes $content on a $topic */
 	function publishnoretain($topic, $content, $qos = 0, $retain = 0){
+
+		//an empty XML tag from the bridge arrives as an array
+		$content = is_scalar($content) ? (string)$content : '';
 
 		$i = 0;
 		$buffer = "";

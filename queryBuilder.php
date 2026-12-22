@@ -177,7 +177,7 @@ $(function(){
 		$DATA = $array["gwrcmd"]["gdata"]["gip"]["room"];
 	}
 	
-	if( sizeof($DATA) > 0 ){
+	if( !empty($DATA) ){
 		if ( isset( $DATA["rid"] ) ){ $DATA = array( $DATA ); }
 		echo '<optgroup label="Rooms">';
 		foreach($DATA as $room){

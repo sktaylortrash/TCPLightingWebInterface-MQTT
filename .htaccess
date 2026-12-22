@@ -1,14 +1,7 @@
 Options -Indexes
 
-Order deny,allow 
-Deny from all
-Allow from 127.0.0.1 		#localhost
-Allow from ::1  			#localhost
-Allow from 192.168.1.1/24   #Local Network
+Require ip 127.0.0.1 ::1 192.168.1.0/24
 
-
-<Files api.php>
-	Order deny,allow
-	deny from all
-	allow from all
+<Files "api.php">
+	Require all granted
 </Files>

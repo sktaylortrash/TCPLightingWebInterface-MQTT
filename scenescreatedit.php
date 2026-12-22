@@ -467,6 +467,7 @@
 	$array = xmlToArray($result);
 	
 	$scenes = $array["scene"];
+	$devices = array();
 	if( is_array($scenes) && isset($_REQUEST['SID']) && $_REQUEST['SID'] != ""){
 		$scene =  $_REQUEST['SID'];
 		//thought -> if -1 New Scene?
@@ -530,7 +531,7 @@
 		
 		if( $scene == -1){
 			?>
-			<div class="scene-container" id="scene-id-<?php echo $scenes[$x]["sid"]; ?>">
+			<div class="scene-container" id="scene-id--1">
 					<p><img id="icon" src="css/images/scene/bolt.png" /></p>
 					<p>
 						<?php $icons = array("away.png", "bolt.png", "clock.png", "coffee.png", "dim.png", "eat.png", "e_car.png", "fan_cool.png", "fan_heat.png", "heart.png", "home.png", "lamp.png", "light.png", "music.png", "night.png", "off_to_work.png", "rainy.png", "sensor.png", "star.png", "target.png", "thermostat.png", "tree.png", "tv.png", "vacation.png", "washing_machine.png", "zroom_00.png", "zroom_01.png", "zroom_02.png", "zroom_03.png", "zroom_04.png", "zroom_05.png", "zroom_06.png", "zroom_07.png", "zroom_08.png", "zroom_09.png"); ?>
@@ -605,7 +606,7 @@
 								//echo "Not in Scene"; 
 							}
 						}
-					}else{
+					}elseif( is_array($scene) ){
 						//check
 						if($d["did"] == $scene['device']["id"] ){
 							
@@ -654,7 +655,7 @@
 							$LEVEL =  $sr["cmd"]["1"]["value"];
 						}
 					}
-				}else{
+				}elseif( is_array($scene) ){
 					if($r["rid"] == $scene['device']["id"] ){
 						$SWITCH_ON = $scene['device']["cmd"]["0"]["value"];
 						$LEVEL = $scene['device']["cmd"]["1"]["value"];
@@ -790,7 +791,7 @@
 				$DATA = $array["gwrcmd"]["gdata"]["gip"]["room"];
 			}
 			
-			if( sizeof($DATA) > 0 ){
+			if( !empty($DATA) ){
 				echo '<hr />';
 				echo '<h1>Scene Settings</h1>';
 				if ( isset( $DATA["rid"] ) ){ $DATA = array( $DATA ); }

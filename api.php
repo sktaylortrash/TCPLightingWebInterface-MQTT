@@ -35,8 +35,10 @@
 	
 	APILog('- Function: '.$function." Type: " . $type . " ID : " . $UID . " Value: " . $val);
 	
-	$val = $val < 0 ? 0 : $val;
-	$val = $val > 100 ? 100 : $val;
+	//PHP 8 treats "" < 0 as true, so only clamp a value that was actually sent
+	if( $val !== "" ){
+		$val = (string) max(0, min(100, (int) $val));
+	}
 	
 	/*Function to facilitate device dimming on / off */
 	function dimOnOff($deviceInfoArray, $onOff ){
@@ -640,9 +642,9 @@
 						}
 						
 						
-						$thisRoom["devicesCount"] = sizeof( $thisRoom["devices"] );
-						$thisRoom["brightness"] = (int)($thisRoom["brightness"] / $thisRoom["devicesCount"]);
-						$thisRoom["state"] = ( $thisRoom["state"] > 0 ) ? ( $thisRoom["state"] / sizeof( $thisRoom["devices"] ) ) : 0; 
+						$thisRoom["devicesCount"] = sizeof( $thisRoom["devices"] ?? array() );
+						$thisRoom["brightness"] = (int)($thisRoom["brightness"] / max(1, $thisRoom["devicesCount"]));
+						$thisRoom["state"] = ( $thisRoom["state"] > 0 ) ? ( $thisRoom["state"] / max(1, $thisRoom["devicesCount"]) ) : 0; 
 						
 						$ROOMS[] = $thisRoom;
 					}

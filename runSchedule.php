@@ -73,7 +73,8 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST'){
 
 	if( file_exists( $curDir . DIRECTORY_SEPARATOR .  "schedule.sched") ){
 		$array = file_get_contents( $curDir . DIRECTORY_SEPARATOR .  "schedule.sched");
-		$tasks = unserialize ($array);	
+		$tasks = unserialize($array, ['allowed_classes' => false]);
+		if( !is_array($tasks) ){ $tasks = array(); }
 	}else{
 		echo "No Schedule file!";
 	}
@@ -132,7 +133,6 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST'){
 							curl_setopt($ch, CURLOPT_POST, false);
 							curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 							$result = curl_exec($ch);
-							curl_close($ch);
 							
 							if(LOG_ACTIONS){
 								SCHEDLog( 'Running Task - '.$req. " - Result: " . print_r($result, true) );
